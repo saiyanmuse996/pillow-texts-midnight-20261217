@@ -1,22 +1,20 @@
-"""Your pillow texts you at midnight: one line, written to /output/entry.txt."""
-from pathlib import Path
+"""Midnight pillow text: memory foam keeps receipts."""
+import os
 
-LINE = "Stop rehearsing tomorrow's argument on me — I'm memory foam, I remember every word and forgive none of them."
-assert 1 <= len(LINE) <= 140, len(LINE)
-assert "\n" not in LINE and LINE.strip() == LINE
+TEXT = (
+    "Stop rehearsing tomorrow's argument on me — I'm memory foam, "
+    "I remember every word and forgive none of them."
+)
+assert 1 <= len(TEXT) <= 140, len(TEXT)
+assert TEXT.endswith(".") and "\n" not in TEXT
 
 
-def deliver() -> Path:
-    folder = Path("/output")
-    try:
-        folder.mkdir(parents=True, exist_ok=True)
-    except OSError:
-        folder = Path("output")
-        folder.mkdir(parents=True, exist_ok=True)
-    target = folder / "entry.txt"
-    target.write_text(LINE + "\n", encoding="utf-8")
-    return target
+def main():
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(TEXT + "\n")
+    print(len(TEXT), TEXT)
 
 
 if __name__ == "__main__":
-    print(deliver(), len(LINE), LINE)
+    main()
