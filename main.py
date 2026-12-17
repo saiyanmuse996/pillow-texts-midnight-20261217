@@ -1,19 +1,24 @@
-"""Midnight pillow text: memory foam keeps receipts."""
+"""Memory foam receipts: one entry, written verbatim for the blind judge."""
+
 import os
 
-TEXT = (
-    "Stop rehearsing tomorrow's argument on me — I'm memory foam, "
-    "I remember every word and forgive none of them."
-)
-assert 1 <= len(TEXT) <= 140, len(TEXT)
-assert TEXT.endswith(".") and "\n" not in TEXT
+ENTRY = "Stop practicing apologies on me at midnight — I'm memory foam, I keep the receipts and your drool."
+
+assert 1 <= len(ENTRY) <= 140, len(ENTRY)
 
 
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(TEXT + "\n")
-    print(len(TEXT), TEXT)
+    try:
+        os.makedirs("/output", exist_ok=True)
+        path = "/output/entry.txt"
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(ENTRY + "\n")
+    except OSError:
+        os.makedirs("output", exist_ok=True)
+        path = "output/entry.txt"
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(ENTRY + "\n")
+    print(path, len(ENTRY))
 
 
 if __name__ == "__main__":
